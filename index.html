@@ -9,14 +9,14 @@
 <meta property="og:image" content="https://m-arjun-same.github.io/blomz-template5/assets/bridal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ovo&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ovo&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#66021f;--wine2:#4d0117;--cream:#faf5ec;--gold:#c9a35f;--ink:#2b2b2b}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth;height:100svh}
+html{scroll-behavior:smooth}
 body{font-family:'Ovo',serif;background:var(--wine);color:var(--ink);min-height:100svh;overflow-x:hidden}
-section{scroll-snap-align:start;scroll-snap-stop:always;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 26px;position:relative;overflow:hidden}
-.script{font-family:'Great Vibes',cursive;font-weight:400}
+section{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 26px;position:relative;overflow:hidden}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
 .wine{background:linear-gradient(180deg,var(--wine),var(--wine2));color:var(--cream)}
 .cream{background:var(--cream)}
 h2.script{font-size:clamp(42px,11vw,66px);line-height:1.15;margin-bottom:20px}
@@ -35,35 +35,45 @@ p{font-size:17.5px;line-height:1.7;max-width:540px}
 .torn.top{top:-1px}.torn.bot{bottom:-1px;transform:scaleY(-1)}
 /* peony row (reference assets) */
 .peonies{position:absolute;left:0;right:0;bottom:-14px;display:flex;justify-content:space-between;align-items:flex-end;z-index:4;pointer-events:none}
+.straddle{position:relative;height:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:0 4px;pointer-events:none}
+.straddle img{width:36vw;max-width:200px;transform:translateY(-46%)}
+.straddle img.flip{transform:translateY(-46%) scaleX(-1)}
+.straddle img.mid{width:27vw;max-width:150px}
 .peonies img{width:34vw;max-width:190px}
 .peonies img.flip{transform:scaleX(-1)}
 /* ---------- gate: envelope + their gold seal ---------- */
-#gate{position:fixed;inset:0;z-index:990;display:flex;align-items:center;justify-content:center;
- background:linear-gradient(115deg,transparent 49.7%,rgba(102,2,31,.14) 50%,transparent 50.3%),
-            linear-gradient(-115deg,transparent 49.7%,rgba(102,2,31,.14) 50%,transparent 50.3%),
-            linear-gradient(180deg,transparent 49.7%,rgba(102,2,31,.10) 50%,transparent 50.3%),
-            radial-gradient(circle at 50% 42%,#fdfbf7,#f1ebdd 72%,#e6ddc9);
- transition:opacity 1.1s ease .8s,visibility 0s linear 2s}
+#gate{position:fixed;inset:0;z-index:990;display:flex;align-items:center;justify-content:center;background:transparent;transition:opacity .7s ease 1.35s,visibility 0s linear 2.1s}
 #gate.open{opacity:0;visibility:hidden;pointer-events:none}
-.sealwrap{text-align:center;transition:transform 1.4s cubic-bezier(.7,0,.3,1),opacity .9s ease}
-#gate.open .sealwrap{transform:scale(.5) translateY(-40px);opacity:0}
+.flap{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fdfbf7,#f1ebdd 72%,#e6ddc9);transition:transform 1.15s cubic-bezier(.7,0,.25,1) .35s;box-shadow:0 0 24px rgba(90,70,30,.12)}
+.flap::after{content:'';position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.f-top{clip-path:polygon(0 0,100% 0,50% 52%)}
+.f-bottom{clip-path:polygon(0 100%,100% 100%,50% 48%)}
+.f-left{clip-path:polygon(0 0,50% 52%,50% 48%,0 100%)}
+.f-right{clip-path:polygon(100% 0,50% 52%,50% 48%,100% 100%)}
+#gate.open .f-top{transform:translateY(-102%)}
+#gate.open .f-bottom{transform:translateY(102%)}
+#gate.open .f-left{transform:translateX(-102%)}
+#gate.open .f-right{transform:translateX(102%)}
+#gate .sealwrap{position:relative;z-index:2}
+.sealwrap{text-align:center;transition:transform .5s ease,opacity .45s ease}
+#gate.open .sealwrap{transform:scale(.72);opacity:0}
 #seal{background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:pulse 2.6s ease-in-out infinite}
 #seal img{width:186px;height:186px;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(90,55,5,.35))}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.tap{font-family:'Great Vibes',cursive;font-size:34px;color:var(--wine);margin-top:6px}
+.tap{font-family:'Ovo',serif;font-style:italic;font-size:21px;color:var(--wine);margin-top:10px}
 #audioBtn{position:fixed;right:18px;bottom:20px;z-index:980;width:52px;height:52px;border-radius:50%;border:none;background:var(--wine);color:#fff;font-size:16px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s ease;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #audioBtn.show{opacity:1;visibility:visible}
 /* ---------- hero ---------- */
-#hero{padding:0;color:var(--cream)}
+#hero{padding:0;color:var(--cream);min-height:100svh}
 #hero .bg{position:absolute;inset:0;background:url('assets/hero-sari.jpg') center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(77,1,23,.45),rgba(77,1,23,.12) 38%,rgba(77,1,23,.55) 78%,rgba(77,1,23,.75))}
 #hero .inner{position:relative;z-index:2;padding:58px 22px 120px;width:100%}
-#hero .go{font-family:'Great Vibes',cursive;font-size:clamp(40px,11vw,60px);color:#fff}
+#hero .go{font-family:'Pinyon Script',cursive;font-size:clamp(40px,11vw,60px);color:#fff}
 #hero .date{font-size:clamp(19px,5.4vw,26px);letter-spacing:.3em;margin-top:4px}
 .names{margin-top:9svh}
-.names .n{font-size:clamp(64px,19vw,110px);line-height:1.02;text-shadow:0 3px 26px rgba(0,0,0,.4)}
-.names .amp{font-family:'Great Vibes',cursive;font-size:clamp(38px,10vw,58px);line-height:1.1}
+.names .n{font-family:'Pinyon Script',cursive;font-size:clamp(84px,24vw,140px);line-height:1.05;text-shadow:0 3px 26px rgba(0,0,0,.4)}
+.names .amp{font-family:'Pinyon Script',cursive;font-size:clamp(38px,10vw,58px);line-height:1.1}
 /* countdown */
 .count{display:flex;gap:8px;justify-content:center;align-items:baseline;margin-top:10px}
 .count b{font-size:clamp(40px,12vw,60px);font-weight:400;min-width:76px}
@@ -97,6 +107,7 @@ p{font-size:17.5px;line-height:1.7;max-width:540px}
 
 <!-- GATE — their gold seal asset is the tap target -->
 <div id="gate">
+  <div class="flap f-top"></div><div class="flap f-bottom"></div><div class="flap f-left"></div><div class="flap f-right"></div>
   <div class="sealwrap">
     <button id="seal" aria-label="Click to open"><img src="assets/seal.png" alt="Blomz Fashion seal"></button>
     <div class="tap">Click to open</div>
@@ -118,8 +129,8 @@ p{font-size:17.5px;line-height:1.7;max-width:540px}
       <div class="n">Fashion</div>
     </div>
   </div>
-  <div class="peonies"><img src="assets/peony1.png" alt=""><img src="assets/peony-white.png" alt="" style="width:26vw"><img class="flip" src="assets/peony2.png" alt=""></div>
 </section>
+<div class="straddle"><img src="assets/peony1.png" alt=""><img class="mid" src="assets/peony-white.png" alt=""><img class="flip" src="assets/peony2.png" alt=""></div>
 
 <!-- LETTER -->
 <section class="wine sbs">
@@ -194,12 +205,13 @@ p{font-size:17.5px;line-height:1.7;max-width:540px}
   <a class="btn wa" href="https://wa.me/6593686357?text=Hello%20Blomz%20Fashion%2C%20I%20will%20join%20the%20Grand%20Opening%20on%2019%20December." target="_blank" rel="noopener">Reply on WhatsApp</a>
 </section>
 
+<div class="straddle"><img src="assets/peony2.png" alt=""><img class="mid" src="assets/peony-white.png" alt=""><img class="flip" src="assets/peony1.png" alt=""></div>
+
 <!-- FINALE -->
 <section class="wine sbs">
   <h2 class="script" style="font-size:clamp(46px,12.5vw,74px)">Hope to see you there!</h2>
   <div style="font-size:23px;letter-spacing:.05em">Blomz Fashion</div>
   <img class="finaleimg" src="assets/bridal.jpg" alt="Blomz Fashion bridal">
-  <div class="peonies"><img src="assets/peony2.png" alt=""><img class="flip" src="assets/peony1.png" alt=""></div>
 </section>
 
 <script>
@@ -207,7 +219,7 @@ var gate=document.getElementById('gate'), music=document.getElementById('music')
 document.getElementById('seal').addEventListener('click',function(){
   gate.classList.add('open');
   music.play().then(function(){audioBtn.classList.add('show');}).catch(function(){audioBtn.classList.add('show');audioBtn.textContent='▶';});
-  setTimeout(function(){gate.style.display='none';},2200);
+  setTimeout(function(){gate.style.display='none';},2300);
 });
 audioBtn.addEventListener('click',function(){
   if(music.paused){music.play();audioBtn.textContent='❚❚';}else{music.pause();audioBtn.textContent='▶';}
